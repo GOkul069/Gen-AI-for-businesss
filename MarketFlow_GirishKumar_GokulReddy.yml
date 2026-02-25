@@ -1,0 +1,722 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Market Flow
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/chart:0.0.2@2d207a8cd79e17cf730f5ac0cb41d982f2abe5c19f3f785a29a769154afefbab
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/yahoo:0.0.5@b0bf4aa3062c9b41ce3eaac8e4ea1987f7daef614702b4f3a11755629b35bb28
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1758770226022-source-1758770406803-target
+      source: '1758770226022'
+      sourceHandle: source
+      target: '1758770406803'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1758770406803-source-1758770500319-target
+      source: '1758770406803'
+      sourceHandle: source
+      target: '1758770500319'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1758770500319-source-1758770533839-target
+      source: '1758770500319'
+      sourceHandle: source
+      target: '1758770533839'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1758770533839-source-1758770710182-target
+      source: '1758770533839'
+      sourceHandle: source
+      target: '1758770710182'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1758770226022-source-1758771042838-target
+      source: '1758770226022'
+      sourceHandle: source
+      target: '1758771042838'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1758771042838-source-1758771064824-target
+      source: '1758771042838'
+      sourceHandle: source
+      target: '1758771064824'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: parameter-extractor
+      id: 1758771064824-source-1758771112893-target
+      source: '1758771064824'
+      sourceHandle: source
+      target: '1758771112893'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 1758771112893-source-1758771260660-target
+      source: '1758771112893'
+      sourceHandle: source
+      target: '1758771260660'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1758771260660-source-1758773371375-target
+      source: '1758771260660'
+      sourceHandle: source
+      target: '1758773371375'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1758773371375-source-1758770710182-target
+      source: '1758773371375'
+      sourceHandle: source
+      target: '1758770710182'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - label: ticker
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: ticker
+        - label: startdate
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: startdate
+        - label: enddate
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: enddate
+      height: 141
+      id: '1758770226022'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ticker symbol of the company you want to search.
+            ja_JP: The ticker symbol of the company you want to search.
+            pt_BR: O símbolo do ticker da empresa que você deseja pesquisar.
+            zh_Hans: 你想要搜索的公司的股票代码。
+          label:
+            en_US: Ticker symbol
+            ja_JP: Ticker symbol
+            pt_BR: Símbolo do ticker
+            zh_Hans: 股票代码
+          llm_description: The ticker symbol of the company you want to search.
+          max: null
+          min: null
+          name: symbol
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          symbol: ''
+        provider_id: langgenius/yahoo/yahoo
+        provider_name: langgenius/yahoo/yahoo
+        provider_type: builtin
+        selected: false
+        title: Ticker
+        tool_configurations: {}
+        tool_description: A tool for search ticker information from Yahoo Finance.
+        tool_label: Ticker
+        tool_name: yahoo_finance_ticker
+        tool_node_version: '2'
+        tool_parameters:
+          symbol:
+            type: mixed
+            value: '{{#1758770226022.ticker#}}'
+        type: tool
+      height: 53
+      id: '1758770406803'
+      position:
+        x: 384
+        y: 282
+      positionAbsolute:
+        x: 384
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 }}'
+        title: Ticker template
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758770226022'
+          - ticker
+          value_type: string
+          variable: arg1
+      height: 53
+      id: '1758770500319'
+      position:
+        x: 688
+        y: 282
+      positionAbsolute:
+        x: 688
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: cc746ca3-9024-4947-a472-b18831047814
+          role: system
+          text: 'Perform financial analysis of the company {{#1758770226022.ticker#}}
+            using {{#1758770500319.output#}}
+
+
+            - Define the industry to which the target company belongs
+
+            - Determine its main business and industry.
+
+            - Assess the company’s market positioning and segmentation.'
+        selected: false
+        title: ticker report
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1758770533839'
+      position:
+        x: 992
+        y: 282
+      positionAbsolute:
+        x: 992
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1758770406803'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1758770226022'
+          - startdate
+          value_type: string
+          variable: startdate
+        - value_selector:
+          - '1758770226022'
+          - enddate
+          value_type: string
+          variable: enddate
+        - value_selector:
+          - '1758770533839'
+          - text
+          value_type: string
+          variable: text_1
+        - value_selector:
+          - '1758771260660'
+          - files
+          value_type: array[file]
+          variable: files
+        - value_selector:
+          - '1758773371375'
+          - text
+          value_type: string
+          variable: text_2
+        selected: false
+        title: End
+        type: end
+      height: 221
+      id: '1758770710182'
+      position:
+        x: 1992.6557401298903
+        y: 341.25353484907447
+      positionAbsolute:
+        x: 1992.6557401298903
+        y: 341.25353484907447
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ticker symbol of the company you want to analyze.
+            ja_JP: The ticker symbol of the company you want to analyze.
+            pt_BR: O símbolo do ticker da empresa que você deseja analisar.
+            zh_Hans: 你想要搜索的公司的股票代码。
+          label:
+            en_US: Ticker symbol
+            ja_JP: Ticker symbol
+            pt_BR: Símbolo do ticker
+            zh_Hans: 股票代码
+          llm_description: The ticker symbol of the company you want to analyze.
+          max: null
+          min: null
+          name: symbol
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The start date of the analytics.
+            ja_JP: The start date of the analytics.
+            pt_BR: A data de início das análises.
+            zh_Hans: 分析的开始日期。
+          label:
+            en_US: Start date
+            ja_JP: Start date
+            pt_BR: Data de início
+            zh_Hans: 开始日期
+          llm_description: The start date of the analytics, the format of the date
+            must be YYYY-MM-DD like 2020-01-01.
+          max: null
+          min: null
+          name: start_date
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The end date of the analytics.
+            ja_JP: The end date of the analytics.
+            pt_BR: A data de término das análises.
+            zh_Hans: 分析的结束日期。
+          label:
+            en_US: End date
+            ja_JP: End date
+            pt_BR: Data de término
+            zh_Hans: 结束日期
+          llm_description: The end date of the analytics, the format of the date must
+            be YYYY-MM-DD like 2024-01-01.
+          max: null
+          min: null
+          name: end_date
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          end_date: ''
+          start_date: ''
+          symbol: ''
+        provider_id: langgenius/yahoo/yahoo
+        provider_name: langgenius/yahoo/yahoo
+        provider_type: builtin
+        selected: false
+        title: Analytics
+        tool_configurations: {}
+        tool_description: A tool for get analytics about a ticker from Yahoo Finance.
+        tool_label: Analytics
+        tool_name: yahoo_finance_analytics
+        tool_node_version: '2'
+        tool_parameters:
+          end_date:
+            type: mixed
+            value: '{{#1758770226022.enddate#}}'
+          start_date:
+            type: mixed
+            value: '{{#1758770226022.startdate#}}'
+          symbol:
+            type: mixed
+            value: '{{#1758770226022.ticker#}}'
+        type: tool
+      height: 53
+      id: '1758771042838'
+      position:
+        x: 384
+        y: 485.39800263233417
+      positionAbsolute:
+        x: 384
+        y: 485.39800263233417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 }}'
+        title: Analytics template
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758771042838'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 53
+      id: '1758771064824'
+      position:
+        x: 688
+        y: 485.39800263233417
+      positionAbsolute:
+        x: 688
+        y: 485.39800263233417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        parameters:
+        - description: data for generating linear chart, data should be a string contains
+            a list of numbers like "1;2;3;4;5"
+          name: data
+          options: []
+          required: true
+          type: string
+        - description: x axis for linear chart, x axis should be a string contains
+            a list of texts like "a;b;c;1;2" in order to match the data
+          name: x_axis
+          options: []
+          required: false
+          type: string
+        query:
+        - '1758771064824'
+        - output
+        reasoning_mode: prompt
+        selected: false
+        title: Parameter Extractor
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1758771112893'
+      position:
+        x: 992
+        y: 485.39800263233417
+      positionAbsolute:
+        x: 992
+        y: 485.39800263233417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: data for generating chart, each number should be separated by ";"
+            ja_JP: data for generating chart, each number should be separated by ";"
+            pt_BR: dados para gerar gráfico linear, cada número deve ser separado
+              por ";"
+            zh_Hans: 用于生成线性图表的数据，每个数字之间用 ";" 分隔
+          label:
+            en_US: data
+            ja_JP: data
+            pt_BR: dados
+            zh_Hans: 数据
+          llm_description: data for generating linear chart, data should be a string
+            contains a list of numbers like "1;2;3;4;5"
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: X axis for chart, each text should be separated by ";"
+            ja_JP: X axis for chart, each text should be separated by ";"
+            pt_BR: Eixo X para gráfico linear, cada texto deve ser separado por ";"
+            zh_Hans: 线性图表的 x 轴，每个文本之间用 ";" 分隔
+          label:
+            en_US: X Axis
+            ja_JP: X Axis
+            pt_BR: Eixo X
+            zh_Hans: x 轴
+          llm_description: x axis for linear chart, x axis should be a string contains
+            a list of texts like "a;b;c;1;2" in order to match the data
+          max: null
+          min: null
+          name: x_axis
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          x_axis: ''
+        provider_id: langgenius/chart/chart
+        provider_name: langgenius/chart/chart
+        provider_type: builtin
+        selected: false
+        title: Linear Chart
+        tool_configurations: {}
+        tool_description: linear chart
+        tool_label: Linear Chart
+        tool_name: line_chart
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1758771112893.data#}}'
+          x_axis:
+            type: mixed
+            value: '{{#1758771112893.x_axis#}}'
+        type: tool
+      height: 53
+      id: '1758771260660'
+      position:
+        x: 1296
+        y: 485.39800263233417
+      positionAbsolute:
+        x: 1296
+        y: 485.39800263233417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 2cb96f06-c161-4dda-9209-8a3d1df17537
+          role: system
+          text: Describe what happens in the figure using {{#1758771064824.output#}}
+        selected: false
+        title: Analytics report
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1758771260660'
+            - files
+          enabled: true
+      height: 89
+      id: '1758773371375'
+      position:
+        x: 1654.690409848302
+        y: 485.39800263233417
+      positionAbsolute:
+        x: 1654.690409848302
+        y: 485.39800263233417
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -353.63788540376663
+      y: -42.0799484870513
+      zoom: 0.8428742687777633

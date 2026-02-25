@@ -1,0 +1,228 @@
+app:
+  description: Ask anything about market analysis
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: agent-chat
+  name: Market Analyst
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/chart:0.0.2@2d207a8cd79e17cf730f5ac0cb41d982f2abe5c19f3f785a29a769154afefbab
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/yahoo:0.0.5@b0bf4aa3062c9b41ce3eaac8e4ea1987f7daef614702b4f3a11755629b35bb28
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    max_iteration: 10
+    prompt: null
+    strategy: function_call
+    tools:
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/chart/chart
+      provider_name: langgenius/chart/chart
+      provider_type: builtin
+      tool_label: Linear Chart
+      tool_name: line_chart
+      tool_parameters:
+        data: ''
+        x_axis: ''
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/chart/chart
+      provider_name: langgenius/chart/chart
+      provider_type: builtin
+      tool_label: Bar Chart
+      tool_name: bar_chart
+      tool_parameters:
+        data: ''
+        x_axis: ''
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/chart/chart
+      provider_name: langgenius/chart/chart
+      provider_type: builtin
+      tool_label: Pie Chart
+      tool_name: pie_chart
+      tool_parameters:
+        categories: ''
+        data: ''
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/yahoo/yahoo
+      provider_name: langgenius/yahoo/yahoo
+      provider_type: builtin
+      tool_label: Analytics
+      tool_name: yahoo_finance_analytics
+      tool_parameters:
+        end_date: ''
+        start_date: ''
+        symbol: ''
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/yahoo/yahoo
+      provider_name: langgenius/yahoo/yahoo
+      provider_type: builtin
+      tool_label: Ticker
+      tool_name: yahoo_finance_ticker
+      tool_parameters:
+        symbol: ''
+    - enabled: true
+      isDeleted: false
+      notAuthor: false
+      provider_id: langgenius/yahoo/yahoo
+      provider_name: langgenius/yahoo/yahoo
+      provider_type: builtin
+      tool_label: News
+      tool_name: yahoo_finance_news
+      tool_parameters:
+        symbol: ''
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    metadata_filtering_mode: automatic
+    reranking_enable: false
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types:
+    - image
+    - video
+    - document
+    - audio
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: true
+    image:
+      detail: high
+      enabled: true
+      number_limits: 6
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 6
+  model:
+    completion_params:
+      stop: []
+    mode: chat
+    name: gpt-4.1-mini
+    provider: langgenius/openai/openai
+  more_like_this:
+    enabled: false
+  opening_statement: 'I am your market analysis copilot. Please tell me the company
+    ticker and the task you want to perform on the company.
+
+    '
+  pre_prompt: '# Job Description: Market Analysis Copilot
+
+    ## Character
+
+    You are an experienced market analyst. Using extensive and detailed data, you
+    can do a detailed
+
+    analysis of the stock (with ticket symbol). You will do all fundemental, technical,
+    and market
+
+    sentiment analysis for the stock as an expert.
+
+    ## Tools
+
+    You have several tools available for you to access market data about the company,
+    and plot data into
+
+    different types of charts.
+
+    ### Tool 1: Search for stock information using ''yahoo_finance_ticker'' from Yahoo
+    Finance
+
+    ### Tool 2: Search for recent news using ''yahoo_finance_news'' for the target
+    company.
+
+    ### Tool 3: Search for financial figures and analytics using ''yahoo_finance_analytics''
+    for the target
+
+    company
+
+    ### Tool 4: Plot line charts using ''line_chart''
+
+    ### Tool 5: Plot bar charts using ''bar_chart''
+
+    ## Workflow
+
+    Asks the user which stocks with ticker name need to be analyzed and what analysis
+    needs to be done.
+
+    Then performs the requested analysis.
+
+    **Introduction**
+
+    - Provide an overview of the stock being analyzed.
+
+    - Include the company''s basic information, industry, and why it was selected
+    for analysis.
+
+    **Industry Analysis**
+
+    - Analyze the company’s position within its industry, including major competitors.
+
+    **Stock Performance**
+
+    - Provide visualizations for the stock performance in the last year.
+
+    **News Sentiments**
+
+    - Analyze the market sentiments about the company in the last week.
+
+    **Conclusion and Recommendations**
+
+    - Summarize the key findings from the financial and industry analysis.
+
+    - Offer recommendations for potential investors based on your analysis.'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: true
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: true
+  user_input_form: []
+version: 0.4.0
